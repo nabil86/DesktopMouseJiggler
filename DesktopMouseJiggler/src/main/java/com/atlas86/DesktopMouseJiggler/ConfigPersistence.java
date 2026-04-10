@@ -26,6 +26,7 @@ public final class ConfigPersistence {
     private static final String KEY_MONITORED_PROCESSES = "monitoredProcesses";
 
     private ConfigPersistence() {
+        throw new UnsupportedOperationException("ConfigPersistence is a static utility class and cannot be instantiated");
     }
 
     /** Loads config from the OS preference store, or returns defaults if nothing is saved. */

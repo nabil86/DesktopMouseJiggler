@@ -44,6 +44,6 @@ public record AppConfig(
     }
 
     private static boolean isBetween(LocalTime time, LocalTime start, LocalTime end) {
-        return !time.isBefore(start) && time.isBefore(end);
+        return time.isAfter(start) && time.isBefore(end);
     }
 }

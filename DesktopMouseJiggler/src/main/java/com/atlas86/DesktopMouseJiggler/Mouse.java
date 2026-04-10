@@ -63,8 +63,6 @@ public class Mouse implements Runnable {
             return true;
         }
         var currentLocation = getCurrentPointerPosition();
-        System.out.println("Old mouse position: " + oldPosition);
-        System.out.println("Current mouse position: " + currentLocation);
         return Objects.equals(oldPosition, currentLocation);
     }
 
@@ -116,7 +114,6 @@ public class Mouse implements Runnable {
 
         if (!isCommunicationAppRunning(config.monitoredProcesses())) {
             LOGGER.fine("Monitored apps are not running. Skipping movement.");
-            System.out.println("Monitored apps are not running. Skipping movement.");
             TimeUnit.SECONDS.sleep(intervalSec);
             return;
         }
@@ -124,18 +121,15 @@ public class Mouse implements Runnable {
         if (hasNotMovedByUser()) {
             var position = Position.getRandomPosition(config.amplitudePx());
             LOGGER.fine(() -> "Mouse move to " + position);
-            System.out.println("Mouse move to " + position);
             if (robot != null) {
                 robot.mouseMove(position.x(), position.y());
             }
-            System.out.println("===> before setting oldPosition "+oldPosition);
             oldPosition = position;
             
             TimeUnit.SECONDS.sleep(intervalSec);
         } else {
             oldPosition = getCurrentPointerPosition();
             LOGGER.fine("User moved mouse, waiting extra interval");
-            System.out.println("User moved mouse, waiting extra interval");
             TimeUnit.SECONDS.sleep(intervalSec * 3);
         }
     }
